@@ -2,7 +2,9 @@
 <html lang="es"><head><meta charset="utf-8"><title>Grovik: menú y entreno</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Grovik te hace el menú de la semana, la lista de la compra y el entreno. Muy pronto en iPhone.">
-<meta property="og:title" content="Grovik: menú y entreno"><meta property="og:description" content="Tu menú, tu compra y tu entreno, hechos solos. Muy pronto en iPhone."><meta property="og:image" content="https://grovikapp.github.io/compartir.png"><meta property="og:url" content="https://grovikapp.github.io/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Grovik: menú y entreno"><meta property="og:description" content="Tu menú, tu compra y tu entreno, hechos solos. Muy pronto en iPhone."><meta property="og:image" content="https://grovikapp.github.io/compartir.png">
+<meta property="og:url" content="https://grovikapp.github.io/">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
 <style>
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -36,7 +38,7 @@ select{font:500 15px Inter,sans-serif;color:#fff;background:#1c1c1c;border:0;bor
 #heroe{flex:1;min-height:0;width:100%;margin-top:clamp(10px,2vh,24px);display:block}
 </style>
 <header id="inicio" class="neg"><h1 data-i="h1">Come bien. <br>Muévete.</h1><p class="s" data-i="h2">Grovik te hace el menú de la semana, la lista de la compra y el entreno. Tú solo le dices tu objetivo.</p><a class="pronto" id="cta" href="#menu" data-i="h3">Muy pronto en iPhone</a>
-<svg id="heroe" viewBox="29 6 202 120" preserveAspectRatio="xMidYMax meet" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Un muñeco de líneas levanta una barra con rodajas de naranja y de tomate en lugar de discos"></svg></header>
+<svg id="heroe" viewBox="58 6 144 120" preserveAspectRatio="xMidYMax meet" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Un muñeco de líneas levanta una barra con discos por encima de la cabeza"></svg></header>
 
 <style>
 #menu{padding-top:clamp(80px,13vw,170px)}#menu>.w>.s{margin-top:22px}
@@ -135,12 +137,11 @@ const P={};for(const k in F)P[k]=pose(k);
 const trazos=(k,s,v,fondo)=>{const Q=P[k];let u=quieto?0:(1-Math.cos(s/v*2*Math.PI))/2*(Q.length-1),i=Math.max(0,Math.min(Q.length-2,Math.floor(u)));const f=u-i,A=Q[i],B=Q[i+1]||A;
  return A.map((a,j)=>({c:a.c,p:a.p.map((q,n)=>{const b=B[j]?.p[n]||q;return[q[0]+(b[0]-q[0])*f,q[1]+(b[1]-q[1])*f]})}))};
 const pinta=(T,fondo)=>['p','','m','b','c'].map(c=>T.filter(a=>a.c==c).map(a=>{const[x,y]=a.p[0];return c=='c'?`<circle cx="${x}" cy="${y}" r="7" fill="${fondo}"/>`:c=='b'?`<circle cx="${x}" cy="${y}" r="8" fill="${fondo}"/><circle cx="${x}" cy="${y}" r="2"/>`:c=='m'?`<path d="M${x-6} ${y}h12M${x-6} ${y-4}v8M${x+6} ${y-4}v8"/>`:`<polyline points="${a.p.join(' ')}"${c=='p'?' opacity=".4"':''}/>`}).join('')).join('');
-// Portada: la barra lleva rodajas en vez de discos
-const gajos=(x,y,r,n,g)=>`<g stroke-width="2.4"><circle cx="${x}" cy="${y}" r="${r}" fill="#000"/><circle cx="${x}" cy="${y}" r="${r-3.6}" stroke-width="1.5"/>${Array.from({length:n},(_,i)=>{const a=g+i*2*Math.PI/n,c=Math.cos(a),s=Math.sin(a);return`<path stroke-width="1.5" d="M${x+c*2.5} ${y+s*2.5}L${x+c*(r-3.6)} ${y+s*(r-3.6)}"/>`}).join('')}</g>`;
-const tomate=(x,y,r,g)=>`<g stroke-width="2.4"><circle cx="${x}" cy="${y}" r="${r}" fill="#000"/>${[0,1,2].map(i=>{const a=g+i*2.094,X=x+Math.cos(a)*r*.52,Y=y+Math.sin(a)*r*.52;return`<ellipse cx="${X}" cy="${Y}" rx="${r*.26}" ry="${r*.34}" stroke-width="1.5" transform="rotate(${a*57.3} ${X} ${Y})"/>`}).join('')}</g>`;
+// Portada: barra con dos discos a cada lado, vistos de frente
+const disco=(x,y,a,h)=>`<rect x="${x-a/2}" y="${y-h/2}" width="${a}" height="${h}" rx="2.6" fill="#fff" stroke="none"/>`;
 const heroe=$('#heroe');
-function portada(s){const T=trazos('pressMilitar',s,3.2).slice(0,6),K=quieto?1:(1-Math.cos(s/3.2*2*Math.PI))/2,y=30-23*K,g=Math.sin(s*1.96)*.25;
- heroe.innerHTML=`<g transform="translate(80 32)">${pinta(T.map(a=>({c:a.c,p:a.p})),'#000')}<path d="M-49 ${y}H149"/>${gajos(-30,y,19,10,g)}${tomate(4,y,13,g)}${tomate(96,y,13,-g)}${gajos(130,y,19,10,-g)}</g>`}
+function portada(s){const T=trazos('pressMilitar',s,3.2).slice(0,6),K=quieto?1:(1-Math.cos(s/3.2*2*Math.PI))/2,y=30-23*K;
+ heroe.innerHTML=`<g transform="translate(80 32)">${pinta(T.map(a=>({c:a.c,p:a.p})),'#000')}<path d="M-15 ${y}H115"/>${[-1,1].map(l=>disco(50+l*44,y,7.5,40)+disco(50+l*54,y,6.5,28)).join('')}</g>`}
 // Fila de ejercicios
 const EJ=['sentadilla','pressBanca','perroAbajo','jack','jalon','guerrero','zancada','prensa','gatoVaca','correr','curlBarra','arbol'];
 $('#fila').innerHTML=EJ.map(k=>`<figure><svg viewBox="0 0 100 94" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><figcaption data-e="${k}"></figcaption></figure>`).join('');
