@@ -1,0 +1,1 @@
+{"name": "Grovik", "short_name": "Grovik", "start_url": "./index.html", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#F5F5F5", "theme_color": "#F5F5F5", "icons": [{"src": "icono.png", "sizes": "any", "type": "image/png"}]}
