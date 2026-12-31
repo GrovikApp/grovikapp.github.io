@@ -1,0 +1,1 @@
+if(!(window.CSS&&CSS.supports("color","color-mix(in srgb,red,blue)")&&Object.hasOwn))document.write('<p style="font:18px sans-serif;padding:40px 24px">Actualiza «Android System WebView» y Chrome en Play Store y vuelve a abrir Grovik.<br><br>Please update Android System WebView and Chrome in the Play Store.</p>')
